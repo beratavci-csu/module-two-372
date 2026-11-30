@@ -46,6 +46,14 @@ public class BankBalanceGUI {
 		depositButton = new JButton("Deposit");
 		button = new JButton("Save");
 		
+		
+		button.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				System.out.println("Clicked!");
+			}
+		});
+				
 		panel.add(label);
 		panel.add(textField);
 		panel.add(button);
