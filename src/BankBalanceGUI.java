@@ -70,7 +70,23 @@ public class BankBalanceGUI implements ActionListener  {
 	
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		
+		double amount;
+
+		try {
+			amount = Double.parseDouble(textField.getText());
+		} catch (NumberFormatException ex) {
+
+			return;
+		}
+
+		if (e.getSource() == withdrawButton) {
+			System.out.println(account.withdrawal(amount));
+		} else if (e.getSource() == depositButton) {
+			System.out.println(account.deposit(amount));
+		}
+
+		balanceLabel.setText(account.getBalance());
+		textField.setText("");
 	}
 	
 	public static void main (String [] args) {
