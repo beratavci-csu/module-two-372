@@ -1,11 +1,7 @@
 import java.awt.BorderLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Scanner;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -46,15 +42,6 @@ public class BankBalanceGUI implements ActionListener  {
 		withdrawButton = new JButton("Withdraw");
 		depositButton = new JButton("Deposit");
 		balanceLabel = new JLabel(account.getBalance());
-		
-		/*
-		button.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				System.out.println("Clicked!");
-			}
-		});
-		*/		
 		
 		withdrawButton.addActionListener(this);
 		depositButton.addActionListener(this);
