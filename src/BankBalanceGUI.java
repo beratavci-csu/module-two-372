@@ -1,10 +1,10 @@
-
 import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Scanner;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -21,7 +21,8 @@ public class BankBalanceGUI {
 	private JTextField textField;
 	private JButton button;
 	
-	public BankBalanceGUI () {
+	public BankBalanceGUI (BankAccount account) {
+		this.account = account;
 		initialize();
 	}
 	
@@ -47,5 +48,24 @@ public class BankBalanceGUI {
 	}
 	public void show() {
 		this.frame.setVisible(true);
+	}
+	
+	
+	
+	public static void main (String [] args) {
+		double accountBalance;
+
+		System.out.println("Enter Bank Balance: " );
+		Scanner scnr = new Scanner(System.in);
+
+		accountBalance = scnr.nextDouble();
+		scnr.close();
+
+		BankAccount myBalance = new BankAccount("Jane", "Doe", 64091265);
+		myBalance.balance = accountBalance;
+		BankBalanceGUI myGUI = new BankBalanceGUI(myBalance);
+
+		myGUI.show();
+
 	}
 }
