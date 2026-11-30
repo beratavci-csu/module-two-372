@@ -13,13 +13,13 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 
-public class BankBalanceGUI {
+public class BankBalanceGUI implements ActionListener  {
 
 	private JFrame frame;
 	private JPanel panel;
-	private JLabel label;
+	private JLabel amountLabel;
+	private JLabel balanceLabel;
 	private JTextField textField;
-	private JButton button;
 	private JButton withdrawButton;
 	private JButton depositButton;
 	private BankAccount account;
@@ -38,26 +38,29 @@ public class BankBalanceGUI {
 		frame.setLocationRelativeTo(null);
 		
 		panel = new JPanel();
-		label = new JLabel("Amount");
+		amountLabel = new JLabel("Amount");
 		
 		
-		textField = new JTextField(20);
+		
+		textField = new JTextField(10);
 		withdrawButton = new JButton("Withdraw");
 		depositButton = new JButton("Deposit");
-		button = new JButton("Save");
+		balanceLabel = new JLabel(account.getBalance());
 		
-		
+		/*
 		button.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				System.out.println("Clicked!");
 			}
 		});
-				
-		panel.add(label);
+		*/		
+		panel.add(amountLabel);
 		panel.add(textField);
-		panel.add(button);
-		
+		panel.add(withdrawButton);
+		panel.add(depositButton);
+		panel.add(balanceLabel);
+
 		frame.add(panel, BorderLayout.CENTER);
 		
 	}
@@ -65,7 +68,10 @@ public class BankBalanceGUI {
 		this.frame.setVisible(true);
 	}
 	
-	
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		
+	}
 	
 	public static void main (String [] args) {
 		double accountBalance;
