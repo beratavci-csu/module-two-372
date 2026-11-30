@@ -20,6 +20,7 @@ public class BankBalanceGUI {
 	private JLabel label;
 	private JTextField textField;
 	private JButton button;
+	private BankAccount account;
 	
 	public BankBalanceGUI (BankAccount account) {
 		this.account = account;
