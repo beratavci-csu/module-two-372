@@ -55,6 +55,10 @@ public class BankBalanceGUI implements ActionListener  {
 			}
 		});
 		*/		
+		
+		withdrawButton.addActionListener(this);
+		depositButton.addActionListener(this);
+		
 		panel.add(amountLabel);
 		panel.add(textField);
 		panel.add(withdrawButton);
@@ -75,7 +79,7 @@ public class BankBalanceGUI implements ActionListener  {
 		try {
 			amount = Double.parseDouble(textField.getText());
 		} catch (NumberFormatException ex) {
-
+			balanceLabel.setText("Please enter a valid number");
 			return;
 		}
 
@@ -92,7 +96,7 @@ public class BankBalanceGUI implements ActionListener  {
 	public static void main (String [] args) {
 		double accountBalance;
 
-		System.out.println("Enter Bank Balance: " );
+		System.out.print("Enter Bank Balance: $" );
 		Scanner scnr = new Scanner(System.in);
 
 		accountBalance = scnr.nextDouble();
