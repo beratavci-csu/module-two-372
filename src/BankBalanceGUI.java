@@ -20,6 +20,8 @@ public class BankBalanceGUI {
 	private JLabel label;
 	private JTextField textField;
 	private JButton button;
+	private JButton withdrawButton;
+	private JButton depositButton;
 	private BankAccount account;
 	
 	public BankBalanceGUI (BankAccount account) {
@@ -36,8 +38,12 @@ public class BankBalanceGUI {
 		frame.setLocationRelativeTo(null);
 		
 		panel = new JPanel();
-		label = new JLabel("Enter Your Name");
+		label = new JLabel("Amount");
+		
+		
 		textField = new JTextField(20);
+		withdrawButton = new JButton("Withdraw");
+		depositButton = new JButton("Deposit");
 		button = new JButton("Save");
 		
 		panel.add(label);
