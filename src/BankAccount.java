@@ -17,7 +17,7 @@ public class BankAccount {
     public void deposit(double moneyIn) {
         if (moneyIn >= 0.01 ) {
             balance = moneyIn + balance;
-            System.out.println("You have deposited: $" + moneyIn + ". \nYour new balance is: $" + balance);
+            System.out.printf("You have deposited: $%.2f. %nYour new balance is: $%.2f%n", moneyIn, balance);
         }  else {
             System.out.println("Cannot deposit less than 1 cent");
         }
@@ -31,7 +31,7 @@ public class BankAccount {
             System.out.println("Cannot withdraw more than in balance");
         } else {
             balance = balance - moneyOut;
-            System.out.println("You have withdrawn: $" + moneyOut + ". \nYour new balance is: $" + balance);
+            System.out.printf("You have withdrawn: $%.2f. %nYour new balance is: $%.2f%n", moneyOut, balance);
         }
     }
 
@@ -87,7 +87,7 @@ public class BankAccount {
             System.out.println("First name: " + firstName);
             System.out.println("Last name: " + lastName);
             System.out.println("Account ID: " + accountID);
-            System.out.println("Account Balance: $" + balance);
+            System.out.printf("Account Balance: $%.2f%n", balance);
         } else {
             System.out.println("ACCOUNT DOES NOT EXIST");;
         }

@@ -1,7 +1,6 @@
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Scanner;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -13,6 +12,9 @@ public class BankBalanceGUI implements ActionListener  {
 
 	private JFrame frame;
 	private JPanel panel;
+	private JLabel startLabel;
+	private JTextField startField;
+	private JButton setBalanceButton;
 	private JLabel amountLabel;
 	private JLabel balanceLabel;
 	private JTextField textField;
@@ -34,18 +36,27 @@ public class BankBalanceGUI implements ActionListener  {
 		frame.setLocationRelativeTo(null);
 		
 		panel = new JPanel();
+		startLabel = new JLabel("Starting Balance");
+		startField = new JTextField(10);
+		setBalanceButton = new JButton("Set Balance");
 		amountLabel = new JLabel("Amount");
-		
-		
-		
+
 		textField = new JTextField(10);
 		withdrawButton = new JButton("Withdraw");
 		depositButton = new JButton("Deposit");
-		balanceLabel = new JLabel(account.getBalance());
-		
+		balanceLabel = new JLabel("Enter a starting balance");
+
+		// Withdraw and Deposit stay off until a starting balance is set
+		withdrawButton.setEnabled(false);
+		depositButton.setEnabled(false);
+
+		setBalanceButton.addActionListener(this);
 		withdrawButton.addActionListener(this);
 		depositButton.addActionListener(this);
-		
+
+		panel.add(startLabel);
+		panel.add(startField);
+		panel.add(setBalanceButton);
 		panel.add(amountLabel);
 		panel.add(textField);
 		panel.add(withdrawButton);
@@ -63,6 +74,29 @@ public class BankBalanceGUI implements ActionListener  {
 	public void actionPerformed(ActionEvent e) {
 		double amount;
 
+		if (e.getSource() == setBalanceButton) {
+			try {
+				amount = Double.parseDouble(startField.getText());
+			} catch (NumberFormatException ex) {
+				balanceLabel.setText("Please enter a valid starting balance");
+				return;
+			}
+			if (amount < 0) {
+				balanceLabel.setText("Starting balance cannot be negative");
+				return;
+			}
+
+			account.deposit(amount);
+
+
+			startField.setEnabled(false);
+			setBalanceButton.setEnabled(false);
+			withdrawButton.setEnabled(true);
+			depositButton.setEnabled(true);
+			balanceLabel.setText(String.format("Balance: $%.2f", account.getBalance()));
+			return;
+		}
+
 		try {
 			amount = Double.parseDouble(textField.getText());
 		} catch (NumberFormatException ex) {
@@ -71,26 +105,17 @@ public class BankBalanceGUI implements ActionListener  {
 		}
 
 		if (e.getSource() == withdrawButton) {
-			System.out.println(account.withdrawal(amount));
+			account.withdrawal(amount);
 		} else if (e.getSource() == depositButton) {
-			System.out.println(account.deposit(amount));
+			account.deposit(amount);
 		}
 
-		balanceLabel.setText(account.getBalance());
+		balanceLabel.setText(String.format("Balance: $%.2f", account.getBalance()));
 		textField.setText("");
 	}
 	
 	public static void main (String [] args) {
-		double accountBalance;
-
-		System.out.print("Enter Bank Balance: $" );
-		Scanner scnr = new Scanner(System.in);
-
-		accountBalance = scnr.nextDouble();
-		scnr.close();
-
 		BankAccount myBalance = new BankAccount("Jane", "Doe", 64091265);
-		myBalance.balance = accountBalance;
 		BankBalanceGUI myGUI = new BankBalanceGUI(myBalance);
 
 		myGUI.show();
