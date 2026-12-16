@@ -1,148 +1,96 @@
-import java.util.Arrays;
-
-
 public class BankAccount {
-	
-	protected  String firstName;
-	protected String lastName;
-	protected int accountID;
-	protected  double balance;
-	
-	
-	public BankAccount (String firstName, String lastName, int accountID) {
-		this.firstName = firstName;
-		this.lastName = lastName;		
-		this.accountID = accountID;
-		this.balance = 0.0;
-	}
-		
-	
-    public String deposit(double moneyIn) {
-        try {
+
+    protected  String firstName;
+    protected String lastName;
+    protected int accountID;
+    protected  double balance;
+
+
+    public BankAccount (String firstName, String lastName, int accountID) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.accountID = accountID;
+        this.balance = 0.0;
+    }
+
+
+    public void deposit(double moneyIn) {
+        if (moneyIn >= 0.01 ) {
             balance = moneyIn + balance;
-               return "You have deposited: $" + moneyIn + ". \nYour new balance is: $" + balance;
-           
-        } catch (Exception e) {
-            return "ERROR Deposit Failed: " + e.getMessage();
+            System.out.println("You have deposited: $" + moneyIn + ". \nYour new balance is: $" + balance);
+        }  else {
+            System.out.println("Cannot deposit less than 1 cent");
         }
     }
-    
-    public String withdrawal(double moneyOut) {
-        try {
-        	balance = balance - moneyOut;
-             return "You have withdrawm: $" + moneyOut + ". \nYour new balance is: $" + balance;
-           
-        } catch (Exception e) {
-            return "ERROR Withdrawal Failed: " + e.getMessage();
+
+
+    public void withdrawal(double moneyOut) {
+        if (moneyOut < 0.01) {
+            System.out.println("Cannot withdraw less than 1 cent");
+        } else if (moneyOut > balance) {
+            System.out.println("Cannot withdraw more than in balance");
+        } else {
+            balance = balance - moneyOut;
+            System.out.println("You have withdrawn: $" + moneyOut + ". \nYour new balance is: $" + balance);
         }
     }
-    
-    public String setFirstName(String firstName) {
-        try {
-            if (accountID != 0) {
-            	this.firstName = firstName;
-                return "New First name: " + firstName;
-            } else {
-                return "Account does not exist";
-            }
-        } catch (Exception e) {
-            return "ERROR Failed to Change First Name: " + e.getMessage();
+
+
+    public void setFirstName(String firstName) {
+        if (accountID != 0) {
+            this.firstName = firstName;
+            System.out.println("New First name: " + firstName);
+        } else {
+            System.out.println("Account does not exist");
         }
     }
-    
-    public String setLastName(String lastName) {
-        try {
-            if (accountID != 0) {
-            	this.lastName = lastName;
-                return "New Last name: " + lastName;
-            } else {
-                return "Account does not exist";
-            }
-        } catch (Exception e) {
-            return "ERROR Failed to Change Last Name: " + e.getMessage();
+
+    public void setLastName(String lastName){
+        if (accountID != 0) {
+            this.lastName = lastName;
+            System.out.println("New Last name: " + lastName);
+        } else {
+            System.out.println("Account does not exist");
         }
     }
-    
-    public String setAccontID(int accountID) {
-        try {
-            if (accountID != 0) {
-            	this.accountID = accountID;
-                return "New Account ID: " + accountID;
-            } else {
-                return "Account does not exist";
-            }
-        } catch (Exception e) {
-            return "ERROR Failed to Change Account ID: " + e.getMessage();
+
+    public void setAccountID(int accountID) {
+        if (this.accountID == 0) {
+            System.out.println("Account does not exist");
+        } else if (accountID <= 0) {
+            System.out.println("Account ID cannot be zero or negative");
+        } else {
+            this.accountID = accountID;
+            System.out.println("New Account ID: " + accountID);
         }
     }
-    
-    public String getBalance() {
-        try {
-            if (accountID != 0) {
-                return "Account Balance: $" + balance;
-            } else {
-                return "Account does not exist";
-            }
-        } catch (Exception e) {
-            return "ERROR Failed to retrieve balance: " + e.getMessage();
-        }
+
+    public double getBalance() {
+        return balance;
     }
-    public String getAccountID() {
-        try {
-            if (accountID != 0) {
-                return "Account ID: " + accountID;
-            } else {
-                return "Account does not exist";
-            }
-        } catch (Exception e) {
-            return "ERROR Failed to retrieve Account ID: " + e.getMessage();
-        }
+
+    public int getAccountID() {
+        return accountID;
     }
+
     public String getFirstName() {
-        try {
-            if (accountID != 0) {
-                return "First Name: " + firstName;
-            } else {
-                return "Account does not exist";
-            }
-        } catch (Exception e) {
-            return "ERROR Failed to retrieve first name: " + e.getMessage();
-        }
+        return firstName;
     }
-	
+
     public String getLastName() {
-        try {
-            if (accountID != 0) {
-                return "Last Name: " + lastName;
-            } else {
-                return "Account does not exist";
-            }
-        } catch (Exception e) {
-            return "ERROR Failed to retrieve last name: " + e.getMessage();
+        return lastName;
+    }
+
+
+    public void accountSummary() {
+        if (accountID != 0) {
+            System.out.println("First name: " + firstName);
+            System.out.println("Last name: " + lastName);
+            System.out.println("Account ID: " + accountID);
+            System.out.println("Account Balance: $" + balance);
+        } else {
+            System.out.println("ACCOUNT DOES NOT EXIST");;
         }
     }
-	
-	
-	public String[] accountSummary() {
-        try {
-        	 String[] info = new String[4];
-            if (accountID != 0) {
-                info[0] = "First name: " + firstName;
-                info[1] = "Last name: " + lastName;
-                info[2] = "Account ID: " + accountID;
-                info[3] = "Account Balance: $" + this.balance;
-                return info;
-            } else {
-            	String[] error = new String[1];
-            	error[0] = ("ACCOUNT DOE NOT EXIST");
-                return error;
-            }
-        } catch (Exception e) {
-            String[] error = new String[1];
-            error[0] = "ERROR Failed to account summary " + e.getMessage();
-            return error;
-        }
-		
-	}
-	
+
 }
